@@ -36,7 +36,7 @@ extern PACKAGE const long long int EmptyPK;
 
 }
 
-PACKAGE enum TNNFDragDropKind
+enum TNNFDragDropKind
 {
   ddkMove
 , ddkCustom

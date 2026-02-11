@@ -8,7 +8,7 @@
 #include "VCL_NNStrUtil.h"
 // ---------------------------------------------------------------------------
 
-PACKAGE enum TCopyicaKind
+enum TCopyicaKind
 {
   ckWord
 , ckNumber

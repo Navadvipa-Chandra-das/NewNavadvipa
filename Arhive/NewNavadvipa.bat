@@ -1,4 +1,4 @@
-C:\PostgreSQL\14\bin\pg_dump.exe -d NewNavadvipa -U "Navadvipa Chandra das" -W PASWORD -b -c --column-inserts --inserts --disable-triggers --if-exists --no-unlogged-table-data -S "Navadvipa Chandra das" -f C:\C\NewNavadvipa\SQL\NewNavadvipa.sql
+C:\Prg\PostgreSQL\18\bin\pg_dump.exe -d NewNavadvipa -U "Navadvipa Chandra das" -W PASWORD -b -c --column-inserts --inserts --disable-triggers --if-exists --no-unlogged-table-data -S "Navadvipa Chandra das" -f D:\C\NewNavadvipa\SQL\NewNavadvipa.sql
 set now=%TIME:~0,-3%
 set now=%now::=.%
 set now=%now: =0%

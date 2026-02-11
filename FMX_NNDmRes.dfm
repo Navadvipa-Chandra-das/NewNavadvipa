@@ -1,5 +1,4 @@
 object dmfRes: TdmfRes
-  OldCreateOrder = False
   OnCreate = DataModuleCreate
   OnDestroy = DataModuleDestroy
   Height = 282

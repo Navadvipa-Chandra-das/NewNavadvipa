@@ -219,14 +219,6 @@ private:	// User declarations
   void __fastcall SetYazykIndex( int Value );
   void __fastcall SetOrderBy( NNF::TOrderBy Value );
   void __fastcall SortPrabhupadaSlovar();
-  NNF::TFilterSlovar& __fastcall GetFilterSlovar()
-  {
-    return YazykVector[ YazykIndex ].FilterSlovar;
-  };
-  NNF::TPrabhupadaZakladkaMap& __fastcall GetPrabhupadaZakladkaMap()
-  {
-    return YazykVector[ YazykIndex ].PrabhupadaZakladkaMap;
-  };
   void __fastcall SetFilterSlovar( NNF::TFilterSlovar Value );
   void __fastcall PreparePrabhupadaSearchVector();
   void __fastcall RefreshPrabhupadaSlovar( int ACurrentRow, int ARowCount );
@@ -242,8 +234,7 @@ protected:
   __property int YazykIndex = { read = FYazykIndex, write = SetYazykIndex };
   __property NNF::TOrderBy OrderBy = { read = FOrderBy, write = SetOrderBy };
   __property bool NeedSort = { read = FNeedSort, write = FNeedSort };
-  __property NNF::TFilterSlovar FilterSlovar = { read = GetFilterSlovar, write = SetFilterSlovar };
-  __property NNF::TPrabhupadaZakladkaMap PrabhupadaZakladkaMap = { read = GetPrabhupadaZakladkaMap };
+  __property NNF::TFilterSlovar FilterSlovar = { write = SetFilterSlovar };
   __property bool CaseSensitive = { read = FCaseSensitive, write = SetCaseSensitive };
   __property int UpdateRowCount = { read = FUpdateRowCount, write = FUpdateRowCount };
   __property bool SetFilterStart = { read = FSetFilterStart, write = FSetFilterStart };

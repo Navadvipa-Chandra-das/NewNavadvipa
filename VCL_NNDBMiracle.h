@@ -96,7 +96,7 @@ __published:
   __property TDBEdit *EditKindID = { read = FEditKindID, write = SetEditKindID };
 };
 
-PACKAGE enum TNNVDragDropKind
+enum TNNVDragDropKind
 {
   ddkMove
 , ddkCustom

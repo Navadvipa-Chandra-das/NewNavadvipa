@@ -36,7 +36,7 @@ __fastcall TNNVGolovolomka15::TNNVGolovolomka15( TComponent* Owner )
 
   Color = clWhite;
 
-  randomize();
+  //randomize();
   PrepareKostyahkaSize();
   CreateKostyahki();
 }

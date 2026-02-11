@@ -27,7 +27,7 @@ namespace NNV {
         Handle = Clipboard()->GetAsHandle(FFormat);
         MemPtr = GlobalLock((void*)Handle);
         try {
-          Write(MemPtr, GlobalSize((void*)Handle));
+          Write( MemPtr, (System::LongInt)GlobalSize((void*)Handle) );
         }
         __finally {
           GlobalUnlock((void*)Handle);
@@ -49,7 +49,7 @@ namespace NNV {
       try {
         Position = 0;
         Read(P, Size);
-        Clipboard()->SetAsHandle(FFormat, (unsigned int)GlobalHandle((void*)P));
+        Clipboard()->SetAsHandle(FFormat, (std::size_t)GlobalHandle((void*)P));
       }
       catch (...) {
         GlobalFree((void*)P);

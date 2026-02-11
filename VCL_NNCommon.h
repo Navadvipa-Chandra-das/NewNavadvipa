@@ -11,7 +11,7 @@
 #include <set>
 
 class TNNVTextStream;
-PACKAGE enum TNNVStoreKind { skFile, skFiler, skDB };
+enum TNNVStoreKind { skFile, skFiler, skDB };
 using TNNVGetFiler = PACKAGE void __fastcall( __closure * ) ( System::TObject *Sender, TNNVTextStream *&Filer );
 
 namespace NNV {
@@ -107,7 +107,7 @@ public:
   ~TPrabhupadaBukvary();
 };
 
-PACKAGE enum class TOrderBy : int
+enum class TOrderBy : int
 {
   SanskritVozrastanie
 , SanskritUbyvanie
@@ -218,7 +218,7 @@ public:
   void __fastcall SaveToFiler( TNNVTextStream *Filer );
 };
 
-PACKAGE enum class TBoolExtended : int
+enum class TBoolExtended : int
 {
   False
 , True
@@ -227,7 +227,7 @@ PACKAGE enum class TBoolExtended : int
 , Any
 };
 
-PACKAGE enum class TCheckStyleValue : int
+enum class TCheckStyleValue : int
 {
   None
 , Equal
@@ -239,7 +239,7 @@ PACKAGE enum class TCheckStyleValue : int
 
 using TVectorCheckStyleValue = std::vector< TCheckStyleValue >;
 
-PACKAGE enum class TCheckStyleSetKind : int
+enum class TCheckStyleSetKind : int
 {
   None
 , FullSet
@@ -248,7 +248,7 @@ PACKAGE enum class TCheckStyleSetKind : int
 , Less
 };
 
-PACKAGE enum class TDiapazonKind : int
+enum class TDiapazonKind : int
 {
   Inner
 , Outer
@@ -266,7 +266,7 @@ public:
   double Double;
 };
 
-PACKAGE enum class TNumberKind : int
+enum class TNumberKind : int
 {
   ShortInt
 , Int
@@ -274,21 +274,21 @@ PACKAGE enum class TNumberKind : int
 , Double
 };
 
-PACKAGE enum TNDSKind
+enum TNDSKind
 {
   nkWO_NDS   = 0
 , nkWITH_NDS = 1
 , nkONLY_NDS = 2
 };
 
-PACKAGE enum TSkilfulBool
+enum TSkilfulBool
 {
   sbYes = 0
 , sbNo  = 1
 , sbAny = 2
 };
 
-PACKAGE enum class TEnterKind : int
+enum class TEnterKind : int
 {
   Enter
 , Down
@@ -355,7 +355,7 @@ public:
   double Level;
 };
 
-PACKAGE enum TTriggerMode
+enum TTriggerMode
 {
   AfterDelete
 , AfterUpdate

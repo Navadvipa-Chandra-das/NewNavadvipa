@@ -8,7 +8,7 @@
 #include "FMX_NNStrUtil.h"
 //---------------------------------------------------------------------------
 
-PACKAGE enum TCopyicaKind { ckWord, ckNumber };
+enum TCopyicaKind { ckWord, ckNumber };
 
 class PACKAGE TNNFNumberToWords : public TComponent
 {

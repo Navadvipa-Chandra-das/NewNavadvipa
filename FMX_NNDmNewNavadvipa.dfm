@@ -1,5 +1,4 @@
 inherited dmfNewNavadvipa: TdmfNewNavadvipa
-  OldCreateOrder = True
   Height = 507
   Width = 565
   inherited coData: TNNFConfig
@@ -1176,7 +1175,7 @@ inherited dmfNewNavadvipa: TdmfNewNavadvipa
   end
   object PgDrLinkDB: TFDPhysPgDriverLink
     DriverID = 'PostgreSQL_NewNavadvipa'
-    VendorLib = 'C:\PostgreSQL\psqlODBC\bin\libpq.dll'
+    VendorLib = 'C:\Prg\PostgreSQL\18\bin\libpq.dll'
     Left = 259
     Top = 16
   end

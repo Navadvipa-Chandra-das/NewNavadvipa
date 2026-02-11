@@ -67,8 +67,7 @@ void __fastcall TfmfPrabhupadaSlovar::FormCreate( TObject *Sender )
   inherited::FormCreate( Sender );
 
   SetFilterStart = true;
-  FilterSlovar   = FilterSlovar;
-
+  FilterSlovar   = YazykVector[ YazykIndex ].FilterSlovar;
 }
 //---------------------------------------------------------------------------
 
@@ -84,7 +83,8 @@ void __fastcall TfmfPrabhupadaSlovar::grPrabhupadaSlovarGetValue(TObject *Sender
           const int ACol, const int ARow, TValue &Value)
 {
   TColumn *CL = grPrabhupadaSlovar->Columns[ ACol ];
-  if ( FilterSlovar.IsEmpty ) {
+  NNF::TFilterSlovar& AFilterSlovar = YazykVector[ YazykIndex ].FilterSlovar;
+  if ( AFilterSlovar.IsEmpty ) {
     if ( CL->Tag == 0 )
       Value = PrabhupadaSlovarVector[ ARow ]->Sanskrit;
     else
@@ -233,8 +233,8 @@ void __fastcall TfmfPrabhupadaSlovar::SetYazykIndex( int Value )
 
     --UpdateRowCount;
 
-    FilterSlovar.IsReset = true;
-    FilterSlovar = FilterSlovar;
+    YazykVector[ YazykIndex ].FilterSlovar.IsReset = true;
+    FilterSlovar = YazykVector[ YazykIndex ].FilterSlovar;
   }
 }
 
@@ -305,9 +305,15 @@ void __fastcall TfmfPrabhupadaSlovar::SetOrderBy( NNF::TOrderBy Value )
     FOrderBy = Value;
 
     NeedSort = true;
-    cbOrderBy->ItemIndex = (int)Value;
-    SortPrabhupadaSlovar();
-    RefreshPrabhupadaSlovar( 0, grPrabhupadaSlovar->RowCount );
+    cbOrderBy->ItemIndex = static_cast<int >( Value );
+
+    if ( YazykIndex >-1 && YazykIndex < YazykVector.size() ) {
+      NNF::TFilterSlovar& AFilterSlovar = YazykVector[ YazykIndex ].FilterSlovar;
+      SortPrabhupadaSlovar();
+      AFilterSlovar.IsReset = true;
+      FilterSlovar = AFilterSlovar;
+      //RefreshPrabhupadaSlovar( 0, grPrabhupadaSlovar->RowCount );
+    }
   }
 }
 
@@ -422,16 +428,17 @@ void __fastcall TfmfPrabhupadaSlovar::RefreshPrabhupadaSlovar( int ACurrentRow, 
 
 void __fastcall TfmfPrabhupadaSlovar::PreparePrabhupadaSearchVector()
 {
-  if ( !FilterSlovar.IsEmpty ) {
+  NNF::TFilterSlovar& AFilterSlovar = YazykVector[ YazykIndex ].FilterSlovar;
+  if ( AFilterSlovar.IsEmpty ) {
     int ActualIndex = -1;
-    bool CheckSanskrit = !FilterSlovar.Sanskrit.IsEmpty(),
-         CheckPerevod  = !FilterSlovar.Perevod.IsEmpty();
+    bool CheckSanskrit = !AFilterSlovar.Sanskrit.IsEmpty(),
+         CheckPerevod  = !AFilterSlovar.Perevod.IsEmpty();
     TRegExOptions RO;
     RO = RO << roMultiLine;
     if ( !CaseSensitive )
       RO = RO << roIgnoreCase;
-    std::unique_ptr< TRegEx > reSanskrit( new TRegEx( FilterSlovar.SanskritWithoutDiakritik, RO ) )
-                            , rePerevod(  new TRegEx( FilterSlovar.PerevodWithoutDiakritik,  RO ) );
+    std::unique_ptr< TRegEx > reSanskrit( new TRegEx( AFilterSlovar.SanskritWithoutDiakritik, RO ) )
+                            , rePerevod(  new TRegEx( AFilterSlovar.PerevodWithoutDiakritik,  RO ) );
 
     bool NeedSanskrit
        , NeedPerevod;
@@ -455,7 +462,7 @@ void __fastcall TfmfPrabhupadaSlovar::SetCaseSensitive( bool Value )
 {
   if ( FCaseSensitive != Value ) {
     FCaseSensitive = Value;
-    FilterSlovar.IsReset = true;
+    YazykVector[ YazykIndex ].FilterSlovar.IsReset = true;
 
     aCaseSensitive->Checked    = CaseSensitive;
     sbCaseSensitive->IsPressed = CaseSensitive;
@@ -607,13 +614,14 @@ void __fastcall TfmfPrabhupadaSlovar::aRemoveDuplicatesExecute(TObject *Sender)
 
 void __fastcall TfmfPrabhupadaSlovar::SetBookmark( WORD Key )
 {
-  PrabhupadaZakladkaMap[ Key ] = NNF::TPrabhupadaZakladka( grPrabhupadaSlovar->Row, FilterSlovar );
+  YazykVector[ YazykIndex ].PrabhupadaZakladkaMap[ Key ] = NNF::TPrabhupadaZakladka( grPrabhupadaSlovar->Row, YazykVector[ YazykIndex ].FilterSlovar );
 }
 
 void __fastcall TfmfPrabhupadaSlovar::GoToBookmark( WORD Key )
 {
-  NNF::TPrabhupadaZakladkaMap::iterator I = PrabhupadaZakladkaMap.find( Key );
-  if ( I != PrabhupadaZakladkaMap.end() ) {
+  NNF::TPrabhupadaZakladkaMap& APrabhupadaZakladkaMap = YazykVector[ YazykIndex ].PrabhupadaZakladkaMap;
+  NNF::TPrabhupadaZakladkaMap::iterator I = APrabhupadaZakladkaMap.find( Key );
+  if ( I != APrabhupadaZakladkaMap.end() ) {
     FilterSlovar = (*I).second.FilterSlovar;
     grPrabhupadaSlovar->Row = (*I).second.RowNum;
   }

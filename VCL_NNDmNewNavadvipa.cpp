@@ -48,7 +48,7 @@ void __fastcall TdmvNewNavadvipa::Loaded()
 {
   inherited::Loaded();
 #ifdef _WIN64
-  PgDrLinkDB->VendorLib = L"C:\\PostgreSQL\\15\\bin\\libpq.dll";
+  PgDrLinkDB->VendorLib = L"C:\\Prg\\PostgreSQL\\18\\bin\\libpq.dll";
 #endif
 }
 

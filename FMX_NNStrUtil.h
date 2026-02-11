@@ -37,8 +37,8 @@ public:
   TCharCharMap CharMap;
 };
 
-PACKAGE enum TGender { wgMale,wgAvg,wgFemale };
-PACKAGE enum TNumWordDiapazon { wdOne, wdTwoFourth, wdFive };
+enum TGender { wgMale,wgAvg,wgFemale };
+enum TNumWordDiapazon { wdOne, wdTwoFourth, wdFive };
 
 using TCharSet = PACKAGE std::set< WideChar >;
 

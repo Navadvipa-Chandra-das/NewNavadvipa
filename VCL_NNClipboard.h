@@ -6,7 +6,7 @@
 
 namespace NNV {
 
-  PACKAGE enum TClipboardMode {
+  enum TClipboardMode {
     cmRead, cmWrite
   };
 

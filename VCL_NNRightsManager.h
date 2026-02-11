@@ -13,7 +13,7 @@
 
 namespace NNV {
 
-PACKAGE enum class TIsThrow : unsigned char {
+enum class TIsThrow : unsigned char {
   Abort
 , ThrowException
 , ShowMessage

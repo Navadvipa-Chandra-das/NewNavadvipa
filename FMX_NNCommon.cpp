@@ -865,7 +865,7 @@ void __fastcall SetComboStory( const String &S
                              , TCustomComboEdit *cc )
 {
   if ( NNF::IsStringEmpty( S ) ) return;
-  std::auto_ptr< TStringList > sl( new TStringList() );
+  std::unique_ptr< TStringList > sl( new TStringList() );
   sl->Assign( cc->Items );
   int I = sl->IndexOf( S );
   if ( I != -1 )

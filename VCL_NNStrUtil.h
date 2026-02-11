@@ -36,11 +36,11 @@ class PACKAGE TWordBox {
   TCharCharMap CharMap;
 };
 
-PACKAGE enum TGender {
+enum TGender {
   wgMale, wgAvg, wgFemale
 };
 
-PACKAGE enum TNumWordDiapazon {
+enum TNumWordDiapazon {
   wdOne, wdTwoFourth, wdFive
 };
 

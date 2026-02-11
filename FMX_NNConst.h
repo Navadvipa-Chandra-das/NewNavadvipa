@@ -18,7 +18,7 @@ extern PACKAGE void __fastcall PrepareLocale( const String &NlsDateFormatLong_
                                             , const String &EditMaskDateFormatLong_
                                             , const String &EditMaskDateFormatShort_ );
 extern PACKAGE TCommonCustomForm* FormBack;
-PACKAGE enum TBufferType
+enum TBufferType
 {
   btNone   = 0
 , btOracle = 1

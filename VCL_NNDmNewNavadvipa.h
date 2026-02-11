@@ -45,7 +45,7 @@ extern PACKAGE const long long int RootCommodKindID;
 extern PACKAGE const long long int RootRoleKindID;
 extern PACKAGE const long long int RootLanguageKindID;
 
-enum PACKAGE class TImagesKind : int {
+enum class TImagesKind : int {
     imAccount = 1
   , imAccount_a = 2
   , imAccount_p = 3
